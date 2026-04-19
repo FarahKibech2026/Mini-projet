@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_display">DocRDV</string>
+    <string name="app_slogan">Votre santé, notre priorité</string>
+    <string name="icon_stethoscope">🩺</string>
+    <string name="icon_calendar">📅</string>
+    <string name="feature_appointment">Prendre un rendez-vous en ligne</string>
+    <string name="icon_doctor">👨‍⚕️</string>
+    <string name="feature_choose_doctor">Choisir votre médecin spécialiste</string>
+    <string name="icon_notification">🔔</string>
+    <string name="feature_reminders">Rappels et notifications automatiques</string>
+    <string name="btn_get_started">Commencer</string>
+    <string name="back_arrow">←</string>
+    <string name="app_symbol">✚</string>
+    <string name="welcome">Bienvenue</string>
+    <string name="login_subtitle">Connectez-vous à votre compte</string>
+    <string name="login_title">Connexion</string>
+    <string name="email_label">Adresse email</string>
+    <string name="email_hint">example@email.com</string>
+    <string name="password_label">Mot de passe</string>
+    <string name="password_hint">••••••••</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="separator_text">ou</string>
+    <string name="btn_google">Continuer avec Google</string>
+    <string name="no_account_yet">Pas encore de compte ? </string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="back_button_desc">Retour</string>
+    <string name="create_account_title">Créer un compte</string>
+    <string name="join_docRDV">Rejoignez DocRDV</string>
+    <string name="your_information">Vos informations</string>
+    <string name="label_nom">Nom</string>
+    <string name="hint_nom">Votre nom</string>
+    <string name="label_prenom">Prénom</string>
+    <string name="hint_prenom">Votre prénom</string>
+    <string name="label_email">Adresse email</string>
+    <string name="hint_email">example@email.com</string>
+    <string name="label_telephone">Téléphone (optionnel)</string>
+    <string name="hint_telephone">+213 XX XX XX XX</string>
+    <string name="label_password">Mot de passe</string>
+    <string name="hint_password">Minimum 6 caractères</string>
+    <string name="label_confirm_password">Confirmer le mot de passe</string>
+    <string name="hint_confirm_password">Répétez le mot de passe</string>
+    <string name="btn_create_account">Créer mon compte</string>
+    <string name="already_have_account">Déjà un compte ? </string>
+    <string name="btn_login">Se connecter</string>
+</resources>
