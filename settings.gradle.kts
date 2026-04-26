@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Mini projet"
+rootProject.name = "Miniprojet"
 include(":app")
  

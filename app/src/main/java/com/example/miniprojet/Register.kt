@@ -10,7 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-class RegisterActivity : AppCompatActivity() {
+class Register : AppCompatActivity() {
 
     private lateinit var etNom: EditText
     private lateinit var etPrenom: EditText
@@ -22,14 +22,14 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var btnBack: Button
     private lateinit var tvGoLogin: TextView
 
-    private lateinit var dbHelper: DatabaseHelper
+    private lateinit var dbHelper: DataBaseHelper
     private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        dbHelper = DatabaseHelper(this)
+        dbHelper = DataBaseHelper(this)
         sessionManager = SessionManager(this)
 
         initViews()
@@ -50,12 +50,10 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun setupListeners() {
 
-        // ✅ Bouton retour
         btnBack.setOnClickListener {
             finish()
-        } // ⚠️ ACCOLADE MANQUANTE ICI DANS VOTRE CODE ORIGINAL !
+        }
 
-        // ✅ Bouton inscription
         btnRegister.setOnClickListener {
             val nom = etNom.text.toString().trim()
             val prenom = etPrenom.text.toString().trim()
@@ -68,14 +66,12 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Vérifier si l'email est déjà utilisé
             if (dbHelper.emailExiste(email)) {
                 etEmail.error = "Cet email est déjà utilisé"
                 etEmail.requestFocus()
                 return@setOnClickListener
             }
 
-            // Créer l'objet utilisateur
             val nouvelUtilisateur = Utilisateur(
                 nom = nom,
                 prenom = prenom,
@@ -84,7 +80,6 @@ class RegisterActivity : AppCompatActivity() {
                 telephone = telephone
             )
 
-            // Sauvegarder dans la base de données
             val idInsere = dbHelper.insererUtilisateur(nouvelUtilisateur)
 
             if (idInsere > 0) {
@@ -110,13 +105,11 @@ class RegisterActivity : AppCompatActivity() {
             }
         }
 
-        // ✅ Lien vers login
         tvGoLogin.setOnClickListener {
             finish()
         }
     }
 
-    // ✅ Fonction de validation AU NIVEAU DE LA CLASSE (pas dans setupListeners)
     private fun validerChamps(
         nom: String, prenom: String, email: String,
         password: String, confirmPassword: String
@@ -158,4 +151,4 @@ class RegisterActivity : AppCompatActivity() {
         }
         return true
     }
-} // ✅ Fermeture de la classe
+}

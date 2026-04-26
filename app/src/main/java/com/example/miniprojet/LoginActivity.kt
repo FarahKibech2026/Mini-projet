@@ -15,19 +15,18 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var etEmail    : EditText
     private lateinit var etPassword : EditText
     private lateinit var btnLogin   : Button
-    private lateinit var btnBack    : Button
     private lateinit var btnGoogle  : Button
     private lateinit var tvForgot   : TextView
     private lateinit var tvRegister : TextView
 
-    private lateinit var dbHelper      : DatabaseHelper
+    private lateinit var dbHelper      : DataBaseHelper
     private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        dbHelper       = DatabaseHelper(this)
+        dbHelper       = DataBaseHelper(this)
         sessionManager = SessionManager(this)
 
         if (sessionManager.estConnecte()) {
@@ -43,16 +42,12 @@ class LoginActivity : AppCompatActivity() {
         etEmail    = findViewById(R.id.et_email)
         etPassword = findViewById(R.id.et_password)
         btnLogin   = findViewById(R.id.btn_login)
-        btnBack    = findViewById(R.id.btn_back)
         btnGoogle  = findViewById(R.id.btn_google)
         tvForgot   = findViewById(R.id.tv_forgot)
         tvRegister = findViewById(R.id.tv_register)
     }
 
     private fun setupListeners() {
-        btnBack.setOnClickListener {
-            finish()
-        }
 
         btnLogin.setOnClickListener {
             val email    = etEmail.text.toString().trim()
@@ -79,15 +74,31 @@ class LoginActivity : AppCompatActivity() {
         }
 
         tvRegister.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
+            startActivity(Intent(this, Register::class.java))
         }
     }
 
     private fun validerChamps(email: String, password: String): Boolean {
-        if (TextUtils.isEmpty(email)) { etEmail.error = "L'email est requis"; etEmail.requestFocus(); return false }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { etEmail.error = "Email invalide"; etEmail.requestFocus(); return false }
-        if (TextUtils.isEmpty(password)) { etPassword.error = "Le mot de passe est requis"; etPassword.requestFocus(); return false }
-        if (password.length < 6) { etPassword.error = "Minimum 6 caractères"; etPassword.requestFocus(); return false }
+        if (TextUtils.isEmpty(email)) {
+            etEmail.error = "L'email est requis"
+            etEmail.requestFocus()
+            return false
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.error = "Email invalide"
+            etEmail.requestFocus()
+            return false
+        }
+        if (TextUtils.isEmpty(password)) {
+            etPassword.error = "Le mot de passe est requis"
+            etPassword.requestFocus()
+            return false
+        }
+        if (password.length < 6) {
+            etPassword.error = "Minimum 6 caractères"
+            etPassword.requestFocus()
+            return false
+        }
         return true
     }
 
@@ -97,5 +108,4 @@ class LoginActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
-
 }
